@@ -1,0 +1,662 @@
+/* CSS Variables for Coffee Theme */
+:root {
+    --coffee-dark: #3E2723;
+    --coffee-medium: #5D4037;
+    --coffee-light: #8D6E63;
+    --cream: #FFF8E1;
+    --cream-dark: #F5E6CA;
+    --accent: #D7A86E;
+    --accent-hover: #C9975A;
+    --text-dark: #3E2723;
+    --text-light: #FFFFFF;
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --shadow: rgba(62, 39, 35, 0.15);
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Container */
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--coffee-dark);
+    margin-bottom: 5px;
+}
+
+header .subtitle {
+    color: var(--coffee-light);
+    font-size: 0.9rem;
+}
+
+/* Card Styles */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow);
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    color: var(--coffee-medium);
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Setup Section */
+.setup-section .setup-group {
+    margin-bottom: 20px;
+}
+
+.setup-section .setup-group:last-child {
+    margin-bottom: 0;
+}
+
+.setup-section .setup-group > label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--coffee-dark);
+}
+
+.setup-section .info-text {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--coffee-light);
+}
+
+/* Roast Options */
+.roast-options {
+    display: flex;
+    gap: 12px;
+}
+
+.roast-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.roast-btn:hover {
+    border-color: var(--accent);
+    background: var(--cream);
+}
+
+.roast-btn.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+}
+
+.roast-color {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.roast-color.light {
+    background: linear-gradient(135deg, #C4A77D, #D4B896);
+}
+
+.roast-color.medium {
+    background: linear-gradient(135deg, #8B5A2B, #A0522D);
+}
+
+.roast-color.dark {
+    background: linear-gradient(135deg, #3E2723, #5D4037);
+}
+
+.roast-btn.active .roast-color {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.roast-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Ratio Calculator Section */
+.ratio-selector {
+    margin-bottom: 15px;
+}
+
+.ratio-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--coffee-dark);
+}
+
+.ratio-selector select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    color: var(--coffee-dark);
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.ratio-selector select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-field {
+    flex: 1;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    color: var(--coffee-light);
+}
+
+.input-field input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 8px;
+    font-size: 1.2rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--coffee-dark);
+    transition: border-color 0.2s;
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.input-field input::placeholder {
+    color: var(--coffee-light);
+    opacity: 0.6;
+}
+
+.swap-icon {
+    font-size: 1.5rem;
+    color: var(--accent);
+    padding-top: 20px;
+}
+
+/* Grind Size Section */
+.grind-section .info-text {
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: var(--coffee-light);
+}
+
+.grind-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.grind-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 8px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.grind-btn:hover {
+    border-color: var(--accent);
+    background: var(--cream);
+}
+
+.grind-btn.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+}
+
+.grind-btn.active .grind-desc {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.grind-icon {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.grind-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.grind-desc {
+    font-size: 0.65rem;
+    color: var(--coffee-light);
+}
+
+/* Temperature Section */
+.roast-selector {
+    margin-bottom: 15px;
+}
+
+.roast-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--coffee-dark);
+}
+
+.roast-selector select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    color: var(--coffee-dark);
+    cursor: pointer;
+}
+
+.roast-selector select:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.temperature-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--coffee-dark), var(--coffee-medium));
+    border-radius: 12px;
+    color: white;
+}
+
+.temp-recommendation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.temp-icon {
+    font-size: 1.8rem;
+}
+
+.temp-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.temp-label {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.temp-value {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.temp-value-f {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.unit-toggle {
+    display: flex;
+    gap: 4px;
+}
+
+.unit-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.unit-btn.active {
+    background: var(--accent);
+}
+
+.unit-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Bloom Section */
+.bloom-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bloom-water {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.bloom-water .label {
+    font-weight: 500;
+    color: var(--coffee-dark);
+}
+
+.bloom-water .value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.bloom-water .note {
+    font-size: 0.8rem;
+    color: var(--coffee-light);
+}
+
+.bloom-timer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bloom-timer .label {
+    font-weight: 500;
+    color: var(--coffee-dark);
+}
+
+.timer-display {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--coffee-medium);
+    min-width: 50px;
+    text-align: center;
+}
+
+.timer-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.timer-btn:hover {
+    background: var(--accent-hover);
+}
+
+.timer-btn.running {
+    background: var(--warning);
+}
+
+.timer-btn.done {
+    background: var(--success);
+}
+
+/* Brew Timer Section */
+.brew-timer-display {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--coffee-dark);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.control-btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.control-btn.start {
+    background: var(--accent);
+    color: white;
+}
+
+.control-btn.start:hover {
+    background: var(--accent-hover);
+}
+
+.control-btn.start.running {
+    background: var(--warning);
+}
+
+.control-btn.reset {
+    background: var(--cream-dark);
+    color: var(--coffee-dark);
+}
+
+.control-btn.reset:hover {
+    background: var(--coffee-light);
+    color: white;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--cream-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--coffee-medium));
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.3s linear;
+}
+
+.time-presets {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.preset-btn {
+    padding: 8px 16px;
+    border: 2px solid var(--cream-dark);
+    border-radius: 20px;
+    background: white;
+    color: var(--coffee-dark);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.preset-btn:hover {
+    border-color: var(--accent);
+}
+
+.preset-btn.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+}
+
+/* Summary Section */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    background: var(--cream);
+    border-radius: 10px;
+}
+
+.summary-label {
+    font-size: 0.8rem;
+    color: var(--coffee-light);
+    margin-bottom: 4px;
+}
+
+.summary-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--coffee-dark);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--coffee-light);
+    font-size: 0.85rem;
+}
+
+/* Responsive Design */
+@media (max-width: 400px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .grind-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .brew-timer-display {
+        font-size: 2.8rem;
+    }
+    
+    .input-group {
+        flex-direction: column;
+    }
+    
+    .swap-icon {
+        transform: rotate(90deg);
+        padding-top: 0;
+    }
+}
+
+/* Animation for timer */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.timer-running {
+    animation: pulse 1s infinite;
+}
+
+/* Audio notification style (visual indicator) */
+.audio-hint {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background: var(--coffee-dark);
+    color: white;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 100;
+}
+
+.audio-hint.show {
+    opacity: 1;
+}

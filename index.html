@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Brew Calculator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☕ Coffee Brew Calculator</h1>
+            <p class="subtitle">Hand Drip Coffee Ratio Calculator</p>
+        </header>
+
+        <!-- Step 1: Coffee Setup Section -->
+        <section class="card setup-section">
+            <h2><span class="step-number">1</span> Coffee Setup</h2>
+            
+            <div class="setup-group">
+                <label>Grind Size:</label>
+                <p class="info-text">Recommended for hand drip: <strong>Medium-Fine</strong></p>
+                <div class="grind-options">
+                    <button class="grind-btn" data-grind="fine">
+                        <span class="grind-icon">■</span>
+                        <span class="grind-label">Fine</span>
+                        <span class="grind-desc">Espresso</span>
+                    </button>
+                    <button class="grind-btn active" data-grind="medium-fine">
+                        <span class="grind-icon">▪▪</span>
+                        <span class="grind-label">Medium-Fine</span>
+                        <span class="grind-desc">Hand Drip</span>
+                    </button>
+                    <button class="grind-btn" data-grind="medium">
+                        <span class="grind-icon">▪</span>
+                        <span class="grind-label">Medium</span>
+                        <span class="grind-desc">Drip Machine</span>
+                    </button>
+                    <button class="grind-btn" data-grind="coarse">
+                        <span class="grind-icon">◉</span>
+                        <span class="grind-label">Coarse</span>
+                        <span class="grind-desc">French Press</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="setup-group">
+                <label for="roastLevel">Roast Type:</label>
+                <div class="roast-options">
+                    <button class="roast-btn" data-roast="light">
+                        <span class="roast-color light"></span>
+                        <span class="roast-label">Light</span>
+                    </button>
+                    <button class="roast-btn active" data-roast="medium">
+                        <span class="roast-color medium"></span>
+                        <span class="roast-label">Medium</span>
+                    </button>
+                    <button class="roast-btn" data-roast="dark">
+                        <span class="roast-color dark"></span>
+                        <span class="roast-label">Dark</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Water Temperature Section -->
+        <section class="card temperature-section">
+            <h2><span class="step-number">2</span> Water Temperature</h2>
+            <div class="temperature-display">
+                <div class="temp-recommendation">
+                    <span class="temp-icon">🌡️</span>
+                    <div class="temp-info">
+                        <span class="temp-label">Recommended:</span>
+                        <span id="tempRange" class="temp-value">91-94°C</span>
+                        <span id="tempRangeF" class="temp-value-f">(196-201°F)</span>
+                    </div>
+                </div>
+                <div class="unit-toggle">
+                    <button id="celsiusBtn" class="unit-btn active">°C</button>
+                    <button id="fahrenheitBtn" class="unit-btn">°F</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Ratio Calculator Section -->
+        <section class="card ratio-calculator">
+            <h2><span class="step-number">3</span> Coffee & Water Ratio</h2>
+            <div class="ratio-selector">
+                <label for="ratio">Coffee to Water Ratio:</label>
+                <select id="ratio">
+                    <option value="14">1:14 (Very Strong)</option>
+                    <option value="15" selected>1:15 (Strong)</option>
+                    <option value="16">1:16 (Standard)</option>
+                    <option value="17">1:17 (Mild)</option>
+                    <option value="18">1:18 (Light)</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="coffeeInput">Coffee (g)</label>
+                    <input type="number" id="coffeeInput" placeholder="15" min="1" max="100">
+                </div>
+                <span class="swap-icon">⟷</span>
+                <div class="input-field">
+                    <label for="waterInput">Water (ml)</label>
+                    <input type="number" id="waterInput" placeholder="225" min="1" max="2000">
+                </div>
+            </div>
+        </section>
+
+        <!-- Bloom Section -->
+        <section class="card bloom-section">
+            <h2>Bloom Phase</h2>
+            <div class="bloom-info">
+                <div class="bloom-water">
+                    <span class="label">Bloom Water:</span>
+                    <span id="bloomWater" class="value">30 ml</span>
+                    <span class="note">(2x coffee weight)</span>
+                </div>
+                <div class="bloom-timer">
+                    <span class="label">Bloom Time:</span>
+                    <div class="timer-display">
+                        <span id="bloomTimer">30</span>s
+                    </div>
+                    <button id="bloomTimerBtn" class="timer-btn">Start</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brew Timer Section -->
+        <section class="card brew-timer-section">
+            <h2>Brew Timer</h2>
+            <div class="brew-timer-display">
+                <span id="brewMinutes">3</span>:<span id="brewSeconds">30</span>
+            </div>
+            <div class="timer-controls">
+                <button id="brewStartBtn" class="control-btn start">Start</button>
+                <button id="brewResetBtn" class="control-btn reset">Reset</button>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div class="time-presets">
+                <button class="preset-btn" data-time="180">3:00</button>
+                <button class="preset-btn active" data-time="210">3:30</button>
+                <button class="preset-btn" data-time="240">4:00</button>
+                <button class="preset-btn" data-time="270">4:30</button>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="card summary-section">
+            <h2>Brew Summary</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="summary-label">Coffee</span>
+                    <span id="summaryCoffee" class="summary-value">15g</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Water</span>
+                    <span id="summaryWater" class="summary-value">225ml</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Grind</span>
+                    <span id="summaryGrind" class="summary-value">Medium-Fine</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Temp</span>
+                    <span id="summaryTemp" class="summary-value">92-94°C</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with ☕ for coffee lovers</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
